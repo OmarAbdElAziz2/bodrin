@@ -169,6 +169,23 @@
         <figcaption data-i18n="roast.photoCap">حبوب سخنة خارجة من أسطوانة التحميص، والبخار طالع منها.</figcaption>
       </figure>
 
+      <div class="roast-lab reveal">
+        <figure class="roast-3d" id="roast3d">
+          <canvas class="roast-3d-canvas" aria-hidden="true"></canvas>
+          <img class="roast-3d-poster" src="assets/img/photos/roast-800.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="roast-3d-copy">
+          <span class="eyebrow" data-i18n="roast3d.eyebrow"></span>
+          <h3 data-i18n="roast3d.title"></h3>
+          <p data-i18n="roast3d.hint"></p>
+          <ol class="roast-3d-stages" id="roastStages">
+            <li data-i18n="roast.s1t"></li>
+            <li data-i18n="roast.s2t"></li>
+            <li data-i18n="roast.s3t"></li>
+            <li data-i18n="roast.s4t"></li>
+          </ol>
+        </div>
+      </div>
       <div class="roast-grid">
         <figure class="curve-card reveal" style="margin:0">
           <svg viewBox="0 0 520 260" role="img" aria-labelledby="curveTitle" style="width:100%;height:auto">
@@ -406,5 +423,6 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/roast3d.js" defer></script>
 </body>
 </html>

@@ -444,3 +444,56 @@ h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.12; }
   margin-block-start: 2px;
 }
 #beans .price-note { color: #8a7562; }
+
+/* ------------------------------------------------------------- roast lab -- */
+.roast-lab {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(24px, 3.4vw, 56px);
+  align-items: center;
+  margin-block-end: clamp(34px, 4vw, 64px);
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(24px, 3vw, 44px);
+}
+.roast-3d {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(70% 70% at 50% 42%, #241609 0%, #120c09 72%);
+  overflow: hidden;
+}
+.roast-3d canvas, .roast-3d-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.roast-3d canvas { display: block; opacity: 0; transition: opacity 0.6s var(--ease); }
+.roast-3d-poster { object-fit: cover; filter: var(--grade); opacity: 0.55; transition: opacity 0.4s var(--ease); }
+.roast-3d.is-3d canvas { opacity: 1; }
+.roast-3d.is-3d .roast-3d-poster { opacity: 0; }
+.roast-3d-copy h3 { font-family: var(--display); font-size: clamp(24px, 2.6vw, 38px); color: var(--cream); margin-block: 8px 10px; }
+.roast-3d-copy p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 34ch; }
+.roast-3d-stages { margin-block-start: 20px; border-top: 1px solid var(--rule); }
+.roast-3d-stages li {
+  padding-block: 11px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13.5px;
+  color: var(--muted-2);
+  transition: color 0.3s var(--ease), padding-inline-start 0.3s var(--ease);
+}
+.roast-3d-stages li.is-on { color: var(--amber-2); padding-inline-start: 12px; }
+.roast-3d-stages li.is-on::before { content: '◆'; font-size: 8px; margin-inline-end: 8px; vertical-align: middle; }
+@media (max-width: 900px) {
+  .roast-lab { grid-template-columns: 1fr; }
+  .roast-3d { aspect-ratio: 5 / 4; }
+}
+/* the bands are full-bleed plates, not cards */
+.photo-band, .photo-band picture, .photo-band img, .bean-band, .bean-band picture, .bean-band img { border-radius: 0 !important; }
+.photo-band { border: 0 !important; box-shadow: none !important; background: none !important; }
+.photo-band figcaption, .bean-band figcaption {
+  position: static;
+  display: block;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-radius: 0;
+  background: none;
+  border-top: 1px solid var(--rule);
+  color: var(--muted-2);
+  font-size: 12px;
+}
