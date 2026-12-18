@@ -839,7 +839,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
 /* ---- full-bleed bean band: the photograph is the whole frame ---- */
 .bean-band {
   margin: 0; position: relative; overflow: hidden;
-  background: #0d0806;
+  /* No band colour of its own: the caption sits on the page background so the
+     photograph's own bottom edge is the only line at the join. */
 }
 .bean-band picture { display: block; }
 .bean-band img {
@@ -848,10 +849,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 .bean-band figcaption {
   max-width: 1180px; margin-inline: auto;
-  padding: 12px clamp(16px, 4vw, 40px) 0;
-  font-size: 13.5px; color: var(--muted-2);
+  padding: 14px clamp(16px, 4vw, 40px) 0;
+  font-size: 14px; color: var(--muted);
 }
 @media (max-width: 640px) {
   .bean-band img { height: 62vw; object-position: center 52%; }
-  .bean-band figcaption { font-size: 14px; }
+  .bean-band figcaption { font-size: 14.5px; }
 }
