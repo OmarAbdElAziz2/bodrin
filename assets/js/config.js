@@ -4,7 +4,7 @@
 window.BODRIN_CONFIG = {
   /* The shared Node service mounts this app at /api/bodrin.
      Change this one line if the service host changes. */
-  apiBase: 'https://instinct-api.onrender.com/api/bodrin',
+  apiBase: 'https://instinct-api.vercel.app/api/bodrin',
   deliveryFee: 25,
   freeDeliveryOver: 300,
   currency: { ar: 'ج.م', en: 'EGP' },
