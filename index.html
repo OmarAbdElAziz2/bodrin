@@ -27,6 +27,9 @@
 <link rel="preload" href="assets/fonts/tajawal-500-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajawal-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="preload" href="assets/fonts/naskh-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/art.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -88,37 +91,32 @@
 
   <!-- ------------------------------- hero ------------------------------- -->
   <section class="hero" aria-labelledby="heroTitle">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="hero-badge"><i></i><span data-i18n="hero.kicker">تحميص هذا الأسبوع متاح الآن</span></span>
-        <h1 id="heroTitle" data-i18n-html="hero.title">من المحمصة<br>إلى <span class="hl-grad">فنجانك</span></h1>
-        <p class="hero-lead" data-i18n="hero.lead">بنختار الحبة، بنحمّصها على دفعات صغيرة، وبنحسب كل ثانية في منحنى التحميص. تختار حبوبك وتعملها في البيت، أو تيجي تشربها عندنا في البار.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#coffee">
-            <span data-i18n="hero.cta1">اطلب دلوقتي</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#beans" data-i18n="hero.cta2">اكتشف الحبوب</a>
-        </div>
-        <dl class="hero-stats">
-          <div><dt>5</dt><dd data-i18n="hero.s1">أصول قهوة</dd></div>
-          <div><dt>4</dt><dd data-i18n="hero.s2">طرق تحضير</dd></div>
-          <div><dt>48h</dt><dd data-i18n="hero.s3">من التحميص للتغليف</dd></div>
-        </dl>
-      </div>
-
-      <!-- the photograph paints first; the depth layer is added after paint -->
       <div class="hero-visual" id="heroVisual">
         <picture class="hero-poster">
-          <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/photos/hero-760.webp">
-          <source type="image/webp" sizes="(max-width: 960px) 92vw, 46vw"
-                  srcset="assets/img/photos/hero-760.webp 760w, assets/img/photos/hero-1200.webp 1200w">
-          <img src="assets/img/photos/hero-760.jpg" width="760" height="950"
-               fetchpriority="high" decoding="async" data-i18n-alt="alt.hero"
-               alt="إسبريسو بيتقاطر من ماكينة البار في كوبين زجاجيين على منضدة خشب داكنة">
+          <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/photos/hero-900.webp">
+          <source type="image/webp" sizes="100vw" srcset="assets/img/photos/hero-900.webp 900w, assets/img/photos/hero-1600.webp 1600w">
+          <img src="assets/img/photos/hero-1600.jpg" width="1600" height="1000" alt="إسبريسو بيتقاطر من ماكينة البار في كوبين زجاجيين على منضدة خشب داكنة" fetchpriority="high" decoding="async">
         </picture>
       </div>
-  </section>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge"><i></i><span data-i18n="hero.kicker"></span></span>
+          <h1 id="heroTitle" data-i18n-html="hero.title"></h1>
+          <p class="hero-lead" data-i18n="hero.lead"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#coffee"><span data-i18n="hero.cta1"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#beans" data-i18n="hero.cta2"></a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>5</dt><dd data-i18n="hero.s1"></dd></div>
+            <div><dt>4</dt><dd data-i18n="hero.s2"></dd></div>
+            <div><dt>48h</dt><dd data-i18n="hero.s3"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" id="tickerTrack"></div>
@@ -137,7 +135,7 @@
   </section>
 
   <!-- ------------------------------- beans ------------------------------ -->
-  <section class="section" id="beans" aria-labelledby="beansTitle" style="background:linear-gradient(180deg,transparent,rgba(224,138,44,.045),transparent)">
+  <section class="section" id="beans" aria-labelledby="beansTitle">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow" data-i18n="beans.eyebrow">المحمصة</span>
@@ -252,7 +250,7 @@
   </figure>
 
   <!-- -------------------------------- quiz ------------------------------ -->
-  <section class="section" id="quiz" aria-labelledby="quizTitle" style="background:radial-gradient(60% 50% at 80% 0%,rgba(224,138,44,.09),transparent 70%)">
+  <section class="section" id="quiz" aria-labelledby="quizTitle">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow" data-i18n="quiz.eyebrow">4 أسئلة</span>

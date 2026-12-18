@@ -905,16 +905,32 @@
   function normalize(p) {
     var art = p.art || {};
     var kind = p.kind === 'bean' ? 'bean' : 'drink';
+    // The server catalogue is the source for name, price and stock; the bundled
+    // catalogue is the source for the photograph, its alt text and the roast
+    // label, which the API does not carry. Without this every card falls back to
+    // one default photograph.
+    var local = findProduct(p.slug) || {};
+    var keepText = function (remote, fallback) {
+      var ok = remote && ((remote.ar && String(remote.ar).trim()) || (remote.en && String(remote.en).trim()));
+      return ok ? remote : (fallback || remote);
+    };
+    var keepList = function (remote, fallback) {
+      var ok = remote && remote.ar && remote.ar.length;
+      return ok ? remote : (fallback || remote);
+    };
     return {
       slug: p.slug,
       kind: kind,
       name: p.name,
       tagline: p.tagline,
       description: p.description,
-      notes: p.notes,
-      origin: p.origin,
+      notes: keepList(p.notes, local.notes),
+      origin: keepText(p.origin, local.origin),
+      process: keepText(p.process, local.process),
       roast: p.roast,
-      roastLabel: p.roastLabel,
+      roastLabel: keepText(p.roastLabel, local.roastLabel),
+      photo: p.photo || local.photo || null,
+      alt: (p.alt && (p.alt.ar || p.alt.en)) ? p.alt : (local.alt || null),
       tags: p.tags || [],
       art: {
         style: art.style || (kind === 'bean' ? 'bag' : 'cup'),
@@ -922,8 +938,7 @@
         accent: art.accent || '#e08a2c'
       },
       sizes: (p.sizes || []).map(function (s) {
-        var local = findProduct(p.slug);
-        var localSize = local ? (local.sizes || []).filter(function (x) { return x.key === s.key; })[0] : null;
+        var localSize = (local.sizes || []).filter(function (x) { return x.key === s.key; })[0];
         var label = s.label && (s.label.ar || s.label.en) ? s.label : (localSize ? localSize.label : { ar: s.key, en: s.key });
         return { key: s.key, label: label, price: s.price };
       }),
