@@ -1,6 +1,12 @@
 /* BODRIN — UI strings (ar is the source language, en is a full parallel copy) */
 window.BODRIN_I18N = {
   ar: {
+    'hero.depth': 'دفعة الأسبوع',
+    'roast.photoCap': '12 كجم خارجين من المحمصة على 205°C، قبل التبريد بدقيقتين.',
+    'alt.hero': 'إسبريسو بيتقاطر من ماكينة البار في كوبين زجاجيين على منضدة خشب داكنة',
+    'alt.roast': 'حبوب قهوة سخنة بتتصب من المحمصة والبخار طالع منها',
+    'alt.quiz': 'باريستا بيصب اللبن على الإسبريسو ويعمل رسمة قلب',
+    'alt.brew': 'كوب قهوة مقطر جنب كاتيل مية على منضدة خشب',
     skip: 'تخطَّ إلى المحتوى',
     'nav.drinks': 'المشروبات', 'nav.beans': 'الحبوب', 'nav.roast': 'التحميص',
     'nav.quiz': 'أي قهوة تناسبك', 'nav.brew': 'دليل التحضير',
@@ -84,6 +90,12 @@ window.BODRIN_I18N = {
     'meta.desc': 'بودرين محمصة قهوة مختصة في القاهرة: حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.'
   },
   en: {
+    'hero.depth': "This week's batch",
+    'roast.photoCap': '12kg out of the drum at 205°C, two minutes before cooling.',
+    'alt.hero': 'Espresso running from the bar machine into two glass cups on a dark wooden counter',
+    'alt.roast': 'Hot coffee beans pouring out of the roaster with steam rising',
+    'alt.quiz': 'A barista pouring milk into espresso and drawing a heart',
+    'alt.brew': 'A brewed cup of coffee next to a water kettle on a wooden table',
     skip: 'Skip to content',
     'nav.drinks': 'Drinks', 'nav.beans': 'Beans', 'nav.roast': 'The roast',
     'nav.quiz': 'Find your coffee', 'nav.brew': 'Brew guide',

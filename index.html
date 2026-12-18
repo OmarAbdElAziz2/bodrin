@@ -12,7 +12,7 @@
 <meta property="og:title" content="بودرين — محمصة قهوة مختصة">
 <meta property="og:description" content="حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.">
 <meta property="og:url" content="https://omarabdelaziz2.github.io/bodrin/">
-<meta property="og:image" content="https://omarabdelaziz2.github.io/bodrin/assets/img/og.png">
+<meta property="og:image" content="https://omarabdelaziz2.github.io/bodrin/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_EG">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="بودرين — محمصة قهوة مختصة">
 <meta name="twitter:description" content="حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.">
-<meta name="twitter:image" content="https://omarabdelaziz2.github.io/bodrin/assets/img/og.png">
+<meta name="twitter:image" content="https://omarabdelaziz2.github.io/bodrin/assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/tajawal-800-ar.woff2" as="font" type="font/woff2" crossorigin>
@@ -107,54 +107,24 @@
         </dl>
       </div>
 
-      <!-- layered 3D scene: cup plane, label plane, beans at different depths -->
-      <div class="scene" id="heroScene" aria-hidden="true">
-        <div class="scene-inner" id="sceneInner">
-          <div class="scene-glow"></div>
-
-          <svg class="cup-art" viewBox="0 0 240 340" role="presentation">
-            <defs>
-              <linearGradient id="cupBody" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#e9dcc9"/><stop offset=".45" stop-color="#fbf3e6"/><stop offset="1" stop-color="#d8c6ae"/>
-              </linearGradient>
-              <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#8a4b1f"/><stop offset=".5" stop-color="#c9761f"/><stop offset="1" stop-color="#7a4019"/>
-              </linearGradient>
-              <linearGradient id="lid" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#2a1a10"/><stop offset=".5" stop-color="#412718"/><stop offset="1" stop-color="#22150d"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="120" cy="322" rx="80" ry="13" fill="#000" opacity=".42"/>
-            <path d="M62 62h116l-19 238a10 10 0 0 1-10 9H91a10 10 0 0 1-10-9Z" fill="url(#cupBody)"/>
-            <path d="M62 62h116l-3.2 40H65.2Z" fill="#d3bfa6" opacity=".55"/>
-            <path d="M70.6 150h98.8l-6.2 86H76.8Z" fill="url(#sleeve)"/>
-            <path d="M76.8 236h85.4l-1.2 15H78Z" fill="#000" opacity=".18"/>
-            <rect x="56" y="42" width="128" height="24" rx="9" fill="url(#lid)"/>
-            <rect x="62" y="36" width="116" height="12" rx="6" fill="#3a2317"/>
-            <path d="M92 150h56" stroke="#f6b45c" stroke-width="2" opacity=".35"/>
-            <text x="120" y="200" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="17" font-weight="800" letter-spacing="3.4" fill="#ffeed6" opacity=".95">BODRIN</text>
-            <path d="M83 268h74" stroke="#b9a48f" stroke-width="1.6" opacity=".45"/>
-          </svg>
-
-          <svg class="scene-steam" viewBox="0 0 80 140" role="presentation">
-            <path d="M26 132c0-22 14-24 14-44S24 66 26 40" stroke="#f6b45c" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
-            <path d="M48 128c0-18-10-22-10-38s12-20 10-42" stroke="#ffd9a8" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".3"/>
-          </svg>
-
-          <svg class="cup-label" viewBox="0 0 60 60" role="presentation" style="width:58px;position:absolute;inset-inline-end:6%;inset-block-start:58%">
-            <circle cx="30" cy="30" r="29" fill="#1a100a" stroke="#f6b45c" stroke-width="1.6"/>
-            <g style="color:#f6b45c" transform="translate(6 6) scale(1)"><use href="#bodrin-mark" width="48" height="48"/></g>
-          </svg>
-
-          <svg class="bean b1" viewBox="0 0 40 40"><use href="#bean"/></svg>
-          <svg class="bean b2" viewBox="0 0 40 40"><use href="#bean"/></svg>
-          <svg class="bean b3" viewBox="0 0 40 40"><use href="#bean"/></svg>
-          <svg class="bean b4" viewBox="0 0 40 40"><use href="#bean"/></svg>
-          <svg class="bean b5" viewBox="0 0 40 40"><use href="#bean"/></svg>
-          <svg class="bean b6" viewBox="0 0 40 40"><use href="#bean"/></svg>
+      <!-- the photograph paints first; the depth layer is added after paint -->
+      <div class="hero-visual" id="heroVisual">
+        <picture class="hero-poster">
+          <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/photos/hero-760.webp">
+          <source type="image/webp" sizes="(max-width: 960px) 92vw, 46vw"
+                  srcset="assets/img/photos/hero-760.webp 760w, assets/img/photos/hero-1200.webp 1200w">
+          <img src="assets/img/photos/hero-760.jpg" width="760" height="950"
+               fetchpriority="high" decoding="async" data-i18n-alt="alt.hero"
+               alt="إسبريسو بيتقاطر من ماكينة البار في كوبين زجاجيين على منضدة خشب داكنة">
+        </picture>
+        <div class="hero-depth" id="heroDepth" aria-hidden="true">
+          <div class="depth-glow"></div>
+          <span class="depth-card">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#bodrin-mark"/></svg>
+            <span data-i18n="hero.depth">دفعة الأسبوع</span>
+          </span>
         </div>
       </div>
-    </div>
   </section>
 
   <div class="ticker" aria-hidden="true">
@@ -193,6 +163,18 @@
         <h2 class="section-title" id="roastTitle" data-i18n="roast.title">قصة التحميص</h2>
         <p class="section-lead" data-i18n="roast.lead">كل دفعة 12 كيلو، وبنمشي على منحنى واحد: نبدأ بحرارة عالية، نهبطها قبل الكراك الأول، ونخرج الحبة في الوقت اللي يطلع فيه أحلى طعم.</p>
       </div>
+
+      <figure class="photo-band reveal">
+        <picture>
+          <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/photos/roast-800.webp">
+          <source type="image/webp" sizes="(max-width: 960px) 92vw, 1000px"
+                  srcset="assets/img/photos/roast-800.webp 800w, assets/img/photos/roast-1200.webp 1200w">
+          <img src="assets/img/photos/roast-800.jpg" width="1200" height="900" loading="lazy" decoding="async"
+               data-i18n-alt="alt.roast"
+               alt="حبوب قهوة سخنة بتتصب من المحمصة والبخار طالع منها">
+        </picture>
+        <figcaption data-i18n="roast.photoCap">12 كجم خارجين من المحمصة على 205°C، قبل التبريد بدقيقتين.</figcaption>
+      </figure>
 
       <div class="roast-grid">
         <figure class="curve-card reveal" style="margin:0">
@@ -273,9 +255,22 @@
         <h2 class="section-title" id="quizTitle" data-i18n="quiz.title">أي قهوة تناسبك؟</h2>
         <p class="section-lead" data-i18n="quiz.lead">جاوب على أربع أسئلة، ونقولك الحبة والطريقة والمقادير بالجرام. كل حاجة بتتحسب هنا في الصفحة.</p>
       </div>
-      <div class="quiz-card reveal" id="quizCard">
-        <div class="quiz-progress"><i id="quizBar"></i></div>
-        <div id="quizBody"></div>
+      <div class="split">
+        <div class="quiz-card reveal" id="quizCard">
+          <div class="quiz-progress"><i id="quizBar"></i></div>
+          <div id="quizBody"></div>
+        </div>
+        <figure class="split-photo reveal" style="--d:120ms">
+          <picture>
+            <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/photos/quiz-640.webp">
+            <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/photos/brew-800.webp">
+            <source type="image/webp" sizes="(max-width: 640px) 92vw, 30vw"
+                    srcset="assets/img/photos/quiz-640.webp 640w, assets/img/photos/quiz-1000.webp 1000w">
+            <img src="assets/img/photos/quiz-640.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 data-i18n-alt="alt.quiz"
+                 alt="باريستا بيصب اللبن على الإسبريسو ويعمل رسمة قلب">
+          </picture>
+        </figure>
       </div>
     </div>
   </section>
@@ -289,7 +284,8 @@
         <p class="section-lead" data-i18n="brew.lead">اختار الطريقة وحرّك الجرام، ونحسب لك المية والحرارة والوقت على طول.</p>
       </div>
 
-      <div class="brew-card reveal">
+      <div class="split">
+        <div class="brew-card reveal">
         <div class="tabs" role="tablist" aria-label="طرق التحضير" id="brewTabs"></div>
         <div class="slider-row">
           <label for="doseRange"><span data-i18n="brew.dose">كمية البن</span><output id="doseOut" for="doseRange">15 g</output></label>
@@ -300,12 +296,22 @@
           <p class="order-note" id="brewGrind"></p>
           <ol class="recipe-steps" id="brewSteps" style="margin-block-start:10px"></ol>
         </div>
+        </div>
+        <figure class="split-photo reveal" style="--d:120ms">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 640px) 92vw, 30vw"
+                    srcset="assets/img/photos/brew-800.webp 800w, assets/img/photos/brew-1200.webp 1200w">
+            <img src="assets/img/photos/brew-800.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 data-i18n-alt="alt.brew"
+                 alt="كوب قهوة مقطر جنب كاتيل مية على منضدة خشب">
+          </picture>
+        </figure>
       </div>
     </div>
   </section>
 
   <!-- -------------------------------- cta ------------------------------- -->
-  <section class="cta-band">
+  <section class="cta-band cta-photo">
     <div class="wrap">
       <div class="cta-inner reveal">
         <div>

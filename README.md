@@ -17,7 +17,8 @@ assets/js/i18n.js          every UI string, ar + en
 assets/js/catalog.js       offline catalog: 8 drinks, 5 beans, 4 brew recipes, quiz content
 assets/js/app.js           i18n switch, cards, quiz, brew calculator, cart, checkout, motion
 assets/fonts/              Tajawal 500/700/800, arabic + latin subsets, self-hosted (58 KB total)
-assets/img/                SVG mark (amber + white), favicon.svg, apple-touch-icon, og.png, preview.jpg
+assets/img/                SVG mark (amber + white), favicon.svg, apple-touch-icon, og.jpg
+assets/img/photos/         18 photographs, WebP + JPEG at two widths (see IMAGES.md)
 api/bodrin.js              Express router + Mongoose models + seed — mounts at /api/bodrin
 ```
 
@@ -37,7 +38,12 @@ api/bodrin.js              Express router + Mongoose models + seed — mounts at
 - **Motion**: scroll reveals (IntersectionObserver), a layered 3D hero (pointer parallax across
   cup / label / beans planes), a roast curve that draws on scroll, and a marquee. Everything is
   transform/opacity only and respects `prefers-reduced-motion`.
-- **Weight**: ~170 KB over 14 requests on first load, fonts included. No images, no framework.
+- **Photographs**: real photographs throughout (hero, all 13 products, roast, quiz, brew, delivery
+  band) from Pexels, downloaded and re-encoded as WebP with JPEG fallbacks. Phones get capped files
+  through a `media` source. Credits and source pages: `IMAGES.md`.
+- **Weight**: ~374 KB over 20 requests on first paint at 390px, fonts included; images below the
+  fold are lazy. No framework and no 3D library: the hero depth is a photograph plus two CSS
+  transforms, attached only after idle and only while the visual is on screen.
 
 ## Logo
 

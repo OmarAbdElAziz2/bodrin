@@ -9,6 +9,8 @@
     {
       slug: 'espresso',
       kind: 'drink',
+      photo: 'd-espresso',
+      alt: { ar: 'إسبريسو بيتقاطر في كوب زجاجي على منضدة خشب داكنة', en: 'Espresso running into a glass cup on a dark wooden bar' },
       name: { ar: 'إسبريسو', en: 'Espresso' },
       tagline: { ar: 'قلب المحمصة، 30 مللي', en: 'The heart of the roastery, 30ml' },
       notes: { ar: ['كاكاو داكن', 'كراميل'], en: ['Dark cocoa', 'Caramel'] },
@@ -22,6 +24,8 @@
     {
       slug: 'flat-white',
       kind: 'drink',
+      photo: 'd-flatwhite',
+      alt: { ar: 'فلات وايت بحواف اللبن على طبق خشبي', en: 'Flat white with milk art on a wooden saucer' },
       name: { ar: 'فلات وايت', en: 'Flat white' },
       tagline: { ar: 'إسبريسو مزدوج مع لبن مخملي', en: 'Double shot, silky milk' },
       notes: { ar: ['بندق', 'حلاوة لبن'], en: ['Hazelnut', 'Milk sweetness'] },
@@ -32,6 +36,8 @@
     {
       slug: 'cortado',
       kind: 'drink',
+      photo: 'd-cortado',
+      alt: { ar: 'كورتادو في كوب زجاجي صغير على منضدة خشب', en: 'Cortado in a small glass on a wooden table' },
       name: { ar: 'كورتادو', en: 'Cortado' },
       tagline: { ar: 'متوازن، قهوة أكتر من لبن', en: 'Balanced, more coffee than milk' },
       notes: { ar: ['برتقال', 'شوكولاتة'], en: ['Orange', 'Chocolate'] },
@@ -42,6 +48,8 @@
     {
       slug: 'cappuccino',
       kind: 'drink',
+      photo: 'd-cappuccino',
+      alt: { ar: 'كابوتشينو في مج داكن مع رغوة لبن', en: 'Cappuccino in a dark mug with milk foam' },
       name: { ar: 'كابوتشينو', en: 'Cappuccino' },
       tagline: { ar: 'رغوة كتيفة وقهوة واضحة', en: 'Thick foam, coffee up front' },
       notes: { ar: ['كاكاو', 'مكسرات'], en: ['Cocoa', 'Nuts'] },
@@ -52,6 +60,8 @@
     {
       slug: 'latte',
       kind: 'drink',
+      photo: 'd-latte',
+      alt: { ar: 'لاتيه من فوق بفنّة لبن على منضدة خشب فاتحة', en: 'Latte seen from above with poured milk art' },
       name: { ar: 'لاتيه', en: 'Latte' },
       tagline: { ar: 'لبن دافي وحبة متوسطة التحميص', en: 'Warm milk, medium roast' },
       notes: { ar: ['كراميل', 'فانيلا'], en: ['Caramel', 'Vanilla'] },
@@ -62,6 +72,8 @@
     {
       slug: 'v60',
       kind: 'drink',
+      photo: 'd-v60',
+      alt: { ar: 'فلتر V60 عليه بن مطحون والبخار طالع منه', en: 'V60 dripper with ground coffee and rising steam' },
       name: { ar: 'V60 مختص', en: 'V60 pour-over' },
       tagline: { ar: 'تُحضّر أمامك، حبة واحدة مختارة', en: 'Brewed to order, single origin' },
       notes: { ar: ['ياسمين', 'خوخ'], en: ['Jasmine', 'Peach'] },
@@ -72,6 +84,8 @@
     {
       slug: 'cold-brew',
       kind: 'drink',
+      photo: 'd-coldbrew',
+      alt: { ar: 'كولد برو بالتلج في كوب زجاجي وحواليه حبوب قهوة', en: 'Cold brew with ice in a glass, coffee beans around it' },
       name: { ar: 'كولد برو', en: 'Cold brew' },
       tagline: { ar: '16 ساعة نقع على البارد', en: '16 hours cold steeped' },
       notes: { ar: ['شوكولاتة حلوة', 'تمر'], en: ['Sweet chocolate', 'Date'] },
@@ -82,6 +96,8 @@
     {
       slug: 'mocha',
       kind: 'drink',
+      photo: 'd-mocha',
+      alt: { ar: 'موكا في كوب زجاجي طويل مع كريمة وشوكولاتة', en: 'Mocha in a tall glass with cream and chocolate' },
       name: { ar: 'موكا', en: 'Mocha' },
       tagline: { ar: 'شوكولاتة داكنة وإسبريسو', en: 'Dark chocolate and espresso' },
       notes: { ar: ['شوكولاتة', 'بندق'], en: ['Chocolate', 'Hazelnut'] },
@@ -95,6 +111,8 @@
     {
       slug: 'ethiopia-yirgacheffe',
       kind: 'bean',
+      photo: 'b-ethiopia',
+      alt: { ar: 'حبوب قهوة محمصة تحميص فاتح عن قرب', en: 'Close-up of lightly roasted coffee beans' },
       name: { ar: 'إثيوبيا يرقاتشيف', en: 'Ethiopia Yirgacheffe' },
       tagline: { ar: 'غسيل · 1950–2200 م', en: 'Washed · 1,950–2,200 m' },
       origin: { ar: 'يرقاتشيف، إثيوبيا', en: 'Yirgacheffe, Ethiopia' },
@@ -117,6 +135,8 @@
     {
       slug: 'colombia-huila',
       kind: 'bean',
+      photo: 'b-colombia',
+      alt: { ar: 'حبوب كولومبيا محمصة تحميص وسط عن قرب', en: 'Close-up of medium roasted coffee beans' },
       name: { ar: 'كولومبيا هويلا', en: 'Colombia Huila' },
       tagline: { ar: 'عملية عسلية · 1750 م', en: 'Honey process · 1,750 m' },
       origin: { ar: 'هويلا، كولومبيا', en: 'Huila, Colombia' },
@@ -139,6 +159,8 @@
     {
       slug: 'brazil-cerrado',
       kind: 'bean',
+      photo: 'b-brazil',
+      alt: { ar: 'حبوب قهوة محمصة مبعترة على منضدة خشب', en: 'Roasted coffee beans scattered on a wooden table' },
       name: { ar: 'البرازيل سيرادو', en: 'Brazil Cerrado' },
       tagline: { ar: 'مجففة طبيعي · 1100 م', en: 'Natural · 1,100 m' },
       origin: { ar: 'سيرادو، البرازيل', en: 'Cerrado, Brazil' },
@@ -161,6 +183,8 @@
     {
       slug: 'house-blend',
       kind: 'bean',
+      photo: 'b-house',
+      alt: { ar: 'حبوب البيتش بلند محمصة غامقة عن قرب', en: 'Close-up of dark roasted house blend beans' },
       name: { ar: 'بيتش بلند بودرين', en: 'BODRIN House blend' },
       tagline: { ar: 'برازيل + كولومبيا · تحميص المحمصة', en: 'Brazil + Colombia, our daily roast' },
       origin: { ar: 'البرازيل وكولومبيا', en: 'Brazil and Colombia' },
@@ -183,6 +207,8 @@
     {
       slug: 'decaf-colombia',
       kind: 'bean',
+      photo: 'b-decaf',
+      alt: { ar: 'حبوب قهوة محمصة على خلفية غامقة', en: 'Roasted coffee beans on a dark background' },
       name: { ar: 'ديكاف كولومبيا', en: 'Colombia Decaf' },
       tagline: { ar: 'منزوعة الكافيين بقصب السكر', en: 'Sugarcane decaf' },
       origin: { ar: 'كولومبيا', en: 'Colombia' },

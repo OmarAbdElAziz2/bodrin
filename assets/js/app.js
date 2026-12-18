@@ -86,6 +86,7 @@
 
     $$('[data-i18n]').forEach(function (node) { node.textContent = t(node.getAttribute('data-i18n')); });
     $$('[data-i18n-html]').forEach(function (node) { node.innerHTML = t(node.getAttribute('data-i18n-html')); });
+    $$('[data-i18n-alt]').forEach(function (node) { node.setAttribute('alt', t(node.getAttribute('data-i18n-alt'))); });
 
     var langBtn = $('#langToggle');
     if (langBtn) {
@@ -112,6 +113,21 @@
     renderCart();
     if ($('#checkoutBody').dataset.mode === 'form') renderCheckoutForm();
     if ($('#checkoutBody').dataset.mode === 'done') renderDone($('#checkoutBody').dataset.code, $('#checkoutBody').dataset.local === '1');
+  }
+
+  /* ------------------------------ photography ---------------------------- */
+  function photoHTML(p, variant) {
+    var base = 'assets/img/photos/' + (p.photo || 'd-espresso');
+    var alt = (p.alt && (p.alt[state.lang] || p.alt.ar)) || tx(p.name);
+    if (variant === 'thumb') {
+      return '<img src="' + base + '-480.jpg" alt="" width="96" height="96" loading="lazy" decoding="async">';
+    }
+    return '<picture>' +
+      '<source media="(max-width: 640px)" type="image/webp" srcset="' + base + '-480.webp">' +
+      '<source type="image/webp" sizes="(max-width: 960px) 30vw, 250px" ' +
+      'srcset="' + base + '-480.webp 480w, ' + base + '-800.webp 800w">' +
+      '<img src="' + base + '-480.jpg" alt="' + String(alt).replace(/"/g, '&quot;') + '" width="480" height="480" loading="lazy" decoding="async">' +
+      '</picture>';
   }
 
   /* --------------------------------- art --------------------------------- */
@@ -203,7 +219,7 @@
     grid.innerHTML = state.drinks.map(function (p, i) {
       var s = sizeOf(p, chosenSize(p));
       return '<article class="card reveal" data-slug="' + p.slug + '" style="--d:' + (i % 4) * 60 + 'ms">' +
-        '<div class="card-art">' + artFor(p) + '</div>' +
+        '<div class="card-media">' + photoHTML(p) + '</div>' +
         '<div class="card-body">' +
         '<div class="card-title"><h3>' + tx(p.name) + '</h3></div>' +
         '<p class="card-note">' + tx(p.tagline) + '</p>' +
@@ -223,7 +239,7 @@
     grid.innerHTML = state.beans.map(function (p, i) {
       var s = sizeOf(p, chosenSize(p));
       return '<article class="card bean-card reveal" data-slug="' + p.slug + '" style="--d:' + (i % 3) * 70 + 'ms">' +
-        '<div class="card-art">' + artFor(p) + '</div>' +
+        '<div class="card-media">' + photoHTML(p) + '</div>' +
         '<div class="card-body">' +
         '<div class="card-title"><h3>' + tx(p.name) + '</h3></div>' +
         '<p class="card-note">' + tx(p.tagline) + '</p>' +
@@ -276,37 +292,69 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    var scene = $('#heroScene');
-    var inner = $('#sceneInner');
-    if (!scene || !inner || reduced) return;
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function () { initDepth(); }, { timeout: 1500 });
+    } else {
+      setTimeout(initDepth, 300);
+    }
+  }
 
-    var rx = 0, ry = 0, tRx = 0, tRy = 0, raf = null;
-    var tick = function () {
-      rx += (tRx - rx) * 0.09;
-      ry += (tRy - ry) * 0.09;
-      inner.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-      inner.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-      if (Math.abs(tRx - rx) > 0.05 || Math.abs(tRy - ry) > 0.05) {
-        raf = requestAnimationFrame(tick);
-      } else { raf = null; }
+  /* Depth layer. The photograph is the first paint and the only paint on a
+     weak device; motion is attached after idle, only while the visual is on
+     screen, and never for reduced motion or save-data. */
+  function initDepth() {
+    var vis = $('#heroVisual');
+    var depth = $('#heroDepth');
+    if (!vis || !depth) return;
+
+    var conn = navigator.connection || {};
+    var lowPower = !!conn.saveData || (navigator.deviceMemory && navigator.deviceMemory < 2);
+    if (reduced || lowPower || !('IntersectionObserver' in window)) {
+      vis.classList.add('is-still');
+      return;
+    }
+
+    var active = false, raf = null, tx = 0, ty = 0, cx = 0, cy = 0;
+
+    var paint = function () {
+      raf = null;
+      if (!active) return;
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      depth.style.setProperty('--mx', cx.toFixed(2) + 'px');
+      depth.style.setProperty('--my', cy.toFixed(2) + 'px');
+      if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) raf = requestAnimationFrame(paint);
     };
-    var kick = function () { if (!raf) raf = requestAnimationFrame(tick); };
+    var kick = function () { if (!raf && active) raf = requestAnimationFrame(paint); };
+
+    var onScroll = function () {
+      if (!active) return;
+      vis.style.setProperty('--sy', Math.min(window.scrollY, 700).toFixed(1) + 'px');
+    };
 
     window.addEventListener('pointermove', function (e) {
-      var r = scene.getBoundingClientRect();
-      if (r.bottom < 0) return;
-      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      tRy = Math.max(-11, Math.min(11, dx * 16));
-      tRx = Math.max(-9, Math.min(9, -dy * 12));
+      if (!active || e.pointerType === 'touch') return;
+      var r = vis.getBoundingClientRect();
+      tx = Math.max(-14, Math.min(14, (e.clientX - (r.left + r.width / 2)) / r.width * 22));
+      ty = Math.max(-12, Math.min(12, (e.clientY - (r.top + r.height / 2)) / r.height * 18));
       kick();
     }, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-    window.addEventListener('scroll', function () {
-      var y = Math.min(window.scrollY, 600);
-      scene.style.setProperty('--shift', (y * 0.06).toFixed(1) + 'px');
-      inner.style.translate = '0 ' + (y * 0.04).toFixed(1) + 'px';
-    }, { passive: true });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        active = entry.isIntersecting;
+        vis.classList.toggle('is-on', active);
+        if (!active) {
+          vis.style.removeProperty('--sy');
+          depth.style.setProperty('--mx', '0px');
+          depth.style.setProperty('--my', '0px');
+          tx = ty = cx = cy = 0;
+        } else {
+          onScroll();
+        }
+      });
+    }, { threshold: 0.08 }).observe(vis);
   }
 
   /* --------------------------------- cart -------------------------------- */
@@ -345,7 +393,7 @@
     else {
       state.cart.push({
         slug: p.slug, kind: p.kind, sizeKey: s.key, name: p.name,
-        sizeLabel: s.label, price: s.price, qty: 1, art: p.art
+        sizeLabel: s.label, price: s.price, qty: 1, art: p.art, photo: p.photo, alt: p.alt
       });
     }
     saveCart();
@@ -397,9 +445,9 @@
 
     body.innerHTML = state.cart.map(function (i) {
       var key = i.slug + '|' + i.sizeKey;
-      var fake = { slug: i.slug, art: i.art, name: i.name };
+      var fake = { slug: i.slug, art: i.art, name: i.name, photo: i.photo, alt: i.alt };
       return '<div class="cart-line" data-key="' + key + '">' +
-        '<div class="cart-thumb">' + artFor(fake) + '</div>' +
+        '<div class="cart-thumb">' + (i.photo ? photoHTML(fake, 'thumb') : artFor(fake)) + '</div>' +
         '<div><h4>' + tx(i.name) + '</h4><span class="meta">' + tx(i.sizeLabel) + ' · ' + price(i.price) + '</span></div>' +
         '<div style="display:grid;gap:6px;justify-items:end">' +
         '<div class="qty"><button type="button" data-qty="-1" aria-label="−">−</button><span>' + fmt(i.qty) + '</span><button type="button" data-qty="1" aria-label="+">+</button></div>' +
@@ -733,7 +781,7 @@
       body.innerHTML = '<div class="quiz-result">' +
         '<span class="eyebrow">' + t('quiz.resultKicker') + '</span>' +
         '<div class="result-top">' +
-        '<div>' + (bean ? artFor(bean) : '') + '</div>' +
+        '<div>' + (bean ? photoHTML(bean, 'thumb') : '') + '</div>' +
         '<div><h3 style="font-size:22px">' + (bean ? tx(bean.name) : '') + '</h3>' +
         '<p class="order-note">' + (bean ? tx(bean.description) : '') + '</p>' +
         '<div class="result-meta">' + (bean ? '<span class="chip">' + tx(bean.roastLabel) + '</span>' +

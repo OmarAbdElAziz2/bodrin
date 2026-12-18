@@ -617,3 +617,208 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .reveal { opacity: 1; transform: none; }
   .curve-path { stroke-dashoffset: 0; }
 }
+
+/* ============================================================================
+   v2 — real photography, poster-first depth, mobile ergonomics
+   ========================================================================== */
+
+/* ---- photographs in cards ---- */
+.card-media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #1b120c; }
+.card-media picture { display: block; height: 100%; }
+.card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(18, 12, 8, 0) 58%, rgba(18, 12, 8, 0.5) 100%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-media img { transition: transform 0.6s var(--ease); }
+  .card:hover .card-media img { transform: scale(1.045); }
+}
+.bean-card { grid-template-columns: 1fr; }
+.bean-card .card-media { aspect-ratio: 1 / 1; }
+.cart-thumb img, .result-top img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+
+/* ---- hero: the photograph is the first and cheapest paint ---- */
+.hero-visual { position: relative; order: 1; border-radius: 24px; overflow: hidden; isolation: isolate; }
+.hero-poster { display: block; }
+.hero-poster img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; background: #1b120c;
+}
+.hero-depth { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.hero-depth::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(16, 10, 7, 0) 42%, rgba(16, 10, 7, 0.62) 100%);
+}
+.depth-glow {
+  position: absolute; inset: -14% -10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(224, 138, 44, 0.26), transparent 72%);
+  filter: blur(14px);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+}
+.depth-card {
+  position: absolute; inset-block-end: 16px; inset-inline-start: 16px;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 9px 15px; border-radius: 999px;
+  background: rgba(22, 14, 9, 0.74); border: 1px solid rgba(246, 180, 92, 0.38);
+  color: var(--cream); font-size: 13.5px; font-weight: 700; line-height: 1;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transform: translate3d(calc(var(--mx, 0px) * -1.8), calc(var(--my, 0px) * -1.8), 0);
+}
+.depth-card svg { width: 22px; height: 22px; color: var(--amber-2); flex: none; }
+/* motion is only attached once the visual is on screen and the device can take it */
+.hero-visual.is-on .hero-poster img {
+  will-change: transform;
+  transform: translate3d(0, calc(var(--sy, 0px) * -0.05), 0) scale(1.03);
+}
+.hero-visual.is-on .depth-card { will-change: transform; }
+
+/* ---- section photographs ---- */
+.photo-band {
+  position: relative; margin: 0 0 clamp(22px, 3vw, 38px);
+  border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #1b120c;
+}
+.photo-band picture { display: block; }
+.photo-band img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-band figcaption {
+  position: absolute; inset-inline: 0; inset-block-end: 0;
+  padding: 16px 18px 14px; font-size: 13px; color: #f3e3cd;
+  background: linear-gradient(0deg, rgba(14, 9, 6, 0.9), rgba(14, 9, 6, 0));
+}
+.split { display: grid; gap: clamp(16px, 2.4vw, 28px); grid-template-columns: 1.4fr 0.6fr; align-items: stretch; }
+.split-photo {
+  position: relative; margin: 0; border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--line); background: #1b120c; min-height: 100%;
+}
+.split-photo picture { display: block; height: 100%; }
+.split-photo img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+
+/* ---- cta band: café photograph behind the copy ---- */
+.cta-band.cta-photo { position: relative; isolation: isolate; overflow: hidden; }
+.cta-band.cta-photo::before {
+  content: ''; position: absolute; inset: 0; z-index: -2;
+  background-image: url('../img/photos/cta-900.jpg');
+  background-image: image-set(url('../img/photos/cta-900.webp') type('image/webp'), url('../img/photos/cta-900.jpg') type('image/jpeg'));
+  background-size: cover; background-position: center;
+}
+.cta-band.cta-photo::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, rgba(12, 8, 5, 0.95) 26%, rgba(12, 8, 5, 0.74) 70%, rgba(12, 8, 5, 0.58));
+}
+.cta-band.cta-photo .cta-inner { background: rgba(18, 11, 7, 0.55); border-color: rgba(246, 180, 92, 0.24); }
+
+/* ---- tap targets: nothing below 44px ---- */
+.brand { min-height: 44px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.lang-toggle, .cart-btn, .menu-btn, .icon-btn { min-height: 44px; }
+.lang-toggle, .menu-btn, .icon-btn { min-width: 44px; }
+.menu-btn { width: 44px; height: 44px; }
+.icon-btn { width: 44px; height: 44px; }
+.size-opt { min-height: 44px; }
+.add-btn { width: 44px; height: 44px; }
+.btn { min-height: 48px; }
+.btn-sm { min-height: 44px; }
+.tabs [role='tab'], .tabs button { min-height: 44px; }
+.opt { min-height: 54px; }
+.slider-row input[type='range'] { height: 44px; }
+.chip { min-height: 28px; display: inline-flex; align-items: center; }
+
+/* ---- notches and sticky offsets ---- */
+.site-header { padding-block-start: env(safe-area-inset-top, 0px); }
+.section, .hero { scroll-margin-block-start: calc(72px + env(safe-area-inset-top, 0px)); }
+.sheet-card { padding-block-end: max(20px, env(safe-area-inset-bottom, 0px)); }
+.drawer-foot { padding-block-end: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 960px) {
+  .hero-visual { order: 1; }
+  .hero-copy { order: 2; }
+  .split { grid-template-columns: 1fr; }
+  .split-photo { min-height: 0; }
+  .split-photo img { min-height: 0; aspect-ratio: 4 / 5; height: auto; }
+  .wrap, .header-inner {
+    padding-inline-start: max(0px, env(safe-area-inset-left, 0px));
+    padding-inline-end: max(0px, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero-lead, .section-lead { font-size: 16.5px; line-height: 1.78; }
+  .card-note { display: block; font-size: 15px; line-height: 1.6; }
+  .card-title h3 { font-size: 18px; }
+  .card-body { padding: 12px 13px 14px; }
+  .step p, .recipe-steps { font-size: 15.5px; }
+  .chip { font-size: 13.5px; padding-inline: 9px; }
+  .size-opt { font-size: 14.5px; padding-inline: 11px; }
+  .hero-stats dd, .quiz-step-count, .order-note, .footer-bottom, .slider-row label, .brew-out dt, .step time, .photo-band figcaption { font-size: 13.5px; }
+  .ticker span { font-size: 14px; }
+  .price { font-size: 17px; }
+  .card-media { aspect-ratio: 1 / 1; }
+  .hero-poster img { aspect-ratio: 4 / 5; }
+  .photo-band img { aspect-ratio: 3 / 2; }
+  .photo-band figcaption { padding: 12px 14px 11px; }
+  .depth-card { inset-block-end: 12px; inset-inline-start: 12px; font-size: 12.5px; padding: 8px 13px; }
+  .btn { min-height: 50px; font-size: 16px; }
+  .nav a { font-size: 16.5px; min-height: 48px; }
+  .icon-btn { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual.is-on .hero-poster img { transform: none; will-change: auto; }
+  .depth-card, .depth-glow { transform: none; }
+}
+
+/* ---- v2.1 floors: footer links are targets too, nothing below 14px ---- */
+.footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 640px) {
+  .card-note, .step p, .recipe-steps { font-size: 16px; }
+  .hero-badge span, .depth-card { font-size: 13.5px; }
+  .hero-stats dd, .order-note { font-size: 14px; }
+  .chip { font-size: 14px; }
+  .ltr, .lang-toggle span { font-size: 14px; }
+}
+.footer-col a { min-width: 44px; }
+@media (max-width: 640px) {
+  .footer-brand p, .footer-col li, .order-note, .hero-stats dd, .step time { font-size: 16px; }
+  .step time, .photo-band figcaption { font-size: 14px; }
+}
+
+/* ---- v2.2 bean cards: full-width rows on a phone, nothing cramped ---- */
+@media (max-width: 640px) {
+  .grid-beans { grid-template-columns: 1fr; }
+  .bean-card { grid-template-columns: 108px 1fr; align-items: stretch; }
+  .bean-card .card-media { height: 100%; aspect-ratio: auto; min-height: 132px; }
+  .bean-card .card-body { padding: 12px 11px 12px 13px; align-content: start; }
+  .bean-card .card-title h3 { font-size: 17px; }
+  .bean-card .card-note { font-size: 14.5px; }
+  .bean-card .chips { gap: 5px; }
+  .bean-card .chip { font-size: 13px; padding-inline: 8px; }
+  .bean-card .size-opt { font-size: 13.5px; padding-inline: 9px; min-height: 40px; }
+  .bean-card .add-btn { width: 42px; height: 42px; }
+}
+
+/* ---- v2.3 grid items may not blow past the card ---- */
+@media (max-width: 640px) {
+  .card-body { grid-template-columns: minmax(0, 1fr); }
+  .card .sizes { flex-wrap: wrap; }
+  .size-opt { flex: 0 1 auto; min-width: 0; }
+  .bean-card .chip, .card .chip { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* the old horizontal bean card zeroed one side; the photo now sits inline-start */
+@media (max-width: 640px) {
+  [dir='rtl'] .bean-card .card-body { padding: 12px 12px 12px 13px; }
+  [dir='ltr'] .bean-card .card-body { padding: 12px 13px 12px 12px; }
+}
+
+/* ---- v2.4 beans use the same vertical card as drinks: photo on top ---- */
+@media (max-width: 640px) {
+  .grid-beans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bean-card { grid-template-columns: minmax(0, 1fr); }
+  .bean-card .card-media { aspect-ratio: 1 / 1; height: auto; min-height: 0; }
+  [dir='rtl'] .bean-card .card-body,
+  [dir='ltr'] .bean-card .card-body { padding: 12px 12px 14px; }
+  .bean-card .card-note { font-size: 14px; line-height: 1.55; }
+  .bean-card .card-title h3 { font-size: 16.5px; }
+}
+.toast { z-index: 99; }
