@@ -520,6 +520,10 @@
 
   function renderCheckoutForm() {
     var body = $('#checkoutBody');
+    /* Re-rendering must never lose what the visitor typed: read the fields
+       first, then put the caret back where it was. */
+    readForm();
+    var focused = document.activeElement && document.activeElement.id;
     body.dataset.mode = 'form';
     body.innerHTML =
       '<form id="orderForm" novalidate>' +
@@ -558,6 +562,7 @@
     $('#modeSeg').addEventListener('click', function (e) {
       var b = e.target.closest('[data-mode]');
       if (!b) return;
+      readForm();
       state.fulfilment = b.dataset.mode;
       $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       $('#addrFields').hidden = state.fulfilment === 'pickup';
@@ -573,8 +578,13 @@
     $('#orderForm').addEventListener('input', function (e) {
       var f = e.target.closest('.field');
       if (f) f.classList.remove('invalid');
+      readForm();
     });
     $('#orderForm').addEventListener('submit', onSubmit);
+    if (focused) {
+      var back = document.getElementById(focused);
+      if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (err) { back.focus(); } }
+    }
   }
 
   function esc(v) {
@@ -591,12 +601,15 @@
     if (err) err.textContent = msg || '';
   }
 
+  /* Reads whatever is on screen into `form`. Fields that are not rendered
+     (address when the visitor chose pickup, or the first render before the
+     markup exists) keep their stored value instead of being blanked. */
   function readForm() {
-    form.name = ($('#coName') || {}).value || '';
-    form.phone = ($('#coPhone') || {}).value || '';
-    form.area = ($('#coArea') || {}).value || '';
-    form.line = ($('#coLine') || {}).value || '';
-    form.note = ($('#coNote') || {}).value || '';
+    var map = { coName: 'name', coPhone: 'phone', coArea: 'area', coLine: 'line', coNote: 'note' };
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) form[map[id]] = el.value;
+    });
   }
 
   function normalizePhone(raw) {
