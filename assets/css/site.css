@@ -452,7 +452,9 @@ input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .cta-inner p { color: var(--muted); margin-block-start: 8px; max-width: 44ch; }
 
 .site-footer { border-block-start: 1px solid var(--line); padding-block: clamp(32px, 4vw, 56px) 26px; background: linear-gradient(180deg, transparent, rgba(224, 138, 44, 0.04)); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 26px; }
+/* Explore sizes to its labels so the four links stay on one line instead of
+   wrapping a single label onto a second row. */
+.footer-grid { display: grid; grid-template-columns: 1.4fr auto 1fr 1.15fr; gap: 26px; }
 .footer-brand { display: grid; gap: 12px; align-content: start; }
 .footer-brand p { color: var(--muted); font-size: 14px; max-width: 34ch; }
 .footer-col h4 { font-size: 13px; color: var(--muted-2); letter-spacing: 0.06em; margin-block-end: 10px; font-weight: 700; }
@@ -772,7 +774,13 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 
 /* ---- v2.1 floors: footer links are targets too, nothing below 14px ---- */
-.footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Explore links: the label sits centred in a 44px target, and every gap comes
+   from the same margin, so a short label like "Beans" cannot make one gap
+   wider than the next and run the last two labels together. */
+.footer-col a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; margin-inline-end: 16px;
+}
 @media (max-width: 640px) {
   .card-note, .step p, .recipe-steps { font-size: 16px; }
   .hero-badge span, .depth-card { font-size: 13.5px; }
@@ -780,7 +788,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .chip { font-size: 14px; }
   .ltr, .lang-toggle span { font-size: 14px; }
 }
-.footer-col a { min-width: 44px; }
+
 @media (max-width: 640px) {
   .footer-brand p, .footer-col li, .order-note, .hero-stats dd, .step time { font-size: 16px; }
   .step time, .photo-band figcaption { font-size: 14px; }
