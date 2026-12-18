@@ -733,13 +733,16 @@
     body.dataset.code = code;
     body.dataset.local = local ? '1' : '0';
     var total = order && order.total != null ? order.total : cartTotal();
+    /* If the server told us how long it will take, show that number rather than
+       the page's own estimate. */
+    var eta = order && order.etaMinutes ? t('done.etaMinutes', { n: fmt(order.etaMinutes) }) : t('done.etaValue');
     body.innerHTML = '<div class="done-card">' +
       '<div class="done-mark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>' +
       '<h3 style="font-size:22px">' + (local ? t('err.network') : t('done.title')) + '</h3>' +
       '<p class="order-note">' + (local ? t('done.localNote') : t('done.sub')) + '</p>' +
       '<div><div class="order-note">' + t('done.code') + '</div><div class="done-code">' + esc(code) + '</div></div>' +
       '<div class="totals" style="text-align:start">' +
-      '<div><span>' + t('done.eta') + '</span><span>' + t('done.etaValue') + '</span></div>' +
+      '<div><span>' + t('done.eta') + '</span><span>' + eta + '</span></div>' +
       '<div class="grand"><span>' + t('cart.total') + '</span><span>' + price(total) + '</span></div></div>' +
       '<button type="button" class="btn btn-primary btn-block" id="newOrder">' + t('done.newOrder') + '</button>' +
       '</div>';

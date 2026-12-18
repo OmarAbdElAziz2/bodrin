@@ -24,7 +24,7 @@ capped file through a `media` source, so a phone never downloads a desktop-weigh
 | roast-800 / 1200 | roast story band | https://www.pexels.com/photo/31890551/ | Alejandro Aznar |
 | quiz-640 / 1000 | quiz column | https://www.pexels.com/photo/4927237/ | see Pexels page |
 | brew-800 / 1200 | brew column | https://www.pexels.com/photo/4425744/ | Thomas Plets |
-| cta-900 / 1400 | delivery band background | https://www.pexels.com/photo/20117299/ | see Pexels page |
+| cta-900 / 1400 | delivery band background (roasted beans in the bag; replaced the café-bar photo, which showed another shop's branded bag and machine) | https://www.pexels.com/photo/17442634/ | José Roberto Oliveira |
 | beans-800 / 1400 | full-bleed bean band (same photograph as the Brazil card, cropped wide) | https://www.pexels.com/photo/4081092/ | Pexels contributor "K" |
 
 Rebuild any file with:
