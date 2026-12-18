@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بودرين — محمصة قهوة مختصة وقهوة بار</title>
+<meta name="description" content="بودرين محمصة قهوة مختصة في القاهرة: حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.">
+<meta name="theme-color" content="#120c09">
+<link rel="canonical" href="https://omarabdelaziz2.github.io/bodrin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BODRIN">
+<meta property="og:title" content="بودرين — محمصة قهوة مختصة">
+<meta property="og:description" content="حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.">
+<meta property="og:url" content="https://omarabdelaziz2.github.io/bodrin/">
+<meta property="og:image" content="https://omarabdelaziz2.github.io/bodrin/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بودرين — محمصة قهوة مختصة">
+<meta name="twitter:description" content="حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.">
+<meta name="twitter:image" content="https://omarabdelaziz2.github.io/bodrin/assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/tajawal-800-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tajawal-500-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tajawal-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- sprite: brand mark + coffee bean, reused across the page -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="beanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9761f"/><stop offset="1" stop-color="#6b3a1c"/>
+    </linearGradient>
+  </defs>
+  <symbol id="bodrin-mark" viewBox="0 0 48 48">
+    <path d="M14.5 9.5V38.5" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M14.5 9.5h10.2c5.4 0 9.3 3.3 9.3 8.1 0 4.7-3.9 8-9.3 8H14.5" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M14.5 25.6h11.6c6 0 10.4 3.6 10.4 8.7 0 5-4.4 8.6-10.4 8.6H14.5" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M33.4 25.6l4.4 4.6" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" fill="none" opacity=".9"/>
+  </symbol>
+  <symbol id="bean" viewBox="0 0 40 40">
+    <ellipse cx="20" cy="20" rx="12.5" ry="17.5" transform="rotate(26 20 20)" fill="url(#beanGrad)"/>
+    <path d="M13 8.5c5.6 5.4 8 12.2 14.6 23" stroke="#2a160c" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".6"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="BODRIN">
+      <svg class="brand-mark" aria-hidden="true" style="color:#f6b45c"><use href="#bodrin-mark"/></svg>
+      <span class="brand-word">BODR<b>I</b>N</span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="التنقل">
+      <a href="#coffee" data-i18n="nav.drinks">المشروبات</a>
+      <a href="#beans" data-i18n="nav.beans">الحبوب</a>
+      <a href="#roast" data-i18n="nav.roast">التحميص</a>
+      <a href="#quiz" data-i18n="nav.quiz">أي قهوة تناسبك</a>
+      <a href="#brew" data-i18n="nav.brew">دليل التحضير</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">
+        <span class="ltr" id="langLabel">EN</span>
+      </button>
+      <button class="cart-btn" id="cartOpen" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 11.2A2 2 0 0 1 14.8 21H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span data-i18n="cart.open">السلة</span>
+        <span class="cart-count" id="cartCount" data-empty="true">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ------------------------------- hero ------------------------------- -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><i></i><span data-i18n="hero.kicker">تحميص هذا الأسبوع متاح الآن</span></span>
+        <h1 id="heroTitle" data-i18n-html="hero.title">من المحمصة<br>إلى <span class="hl-grad">فنجانك</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">بنختار الحبة، بنحمّصها على دفعات صغيرة، وبنحسب كل ثانية في منحنى التحميص. تختار حبوبك وتعملها في البيت، أو تيجي تشربها عندنا في البار.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#coffee">
+            <span data-i18n="hero.cta1">اطلب دلوقتي</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#beans" data-i18n="hero.cta2">اكتشف الحبوب</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>5</dt><dd data-i18n="hero.s1">أصول قهوة</dd></div>
+          <div><dt>4</dt><dd data-i18n="hero.s2">طرق تحضير</dd></div>
+          <div><dt>48h</dt><dd data-i18n="hero.s3">من التحميص للتغليف</dd></div>
+        </dl>
+      </div>
+
+      <!-- layered 3D scene: cup plane, label plane, beans at different depths -->
+      <div class="scene" id="heroScene" aria-hidden="true">
+        <div class="scene-inner" id="sceneInner">
+          <div class="scene-glow"></div>
+
+          <svg class="cup-art" viewBox="0 0 240 340" role="presentation">
+            <defs>
+              <linearGradient id="cupBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#e9dcc9"/><stop offset=".45" stop-color="#fbf3e6"/><stop offset="1" stop-color="#d8c6ae"/>
+              </linearGradient>
+              <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8a4b1f"/><stop offset=".5" stop-color="#c9761f"/><stop offset="1" stop-color="#7a4019"/>
+              </linearGradient>
+              <linearGradient id="lid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2a1a10"/><stop offset=".5" stop-color="#412718"/><stop offset="1" stop-color="#22150d"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="120" cy="322" rx="80" ry="13" fill="#000" opacity=".42"/>
+            <path d="M62 62h116l-19 238a10 10 0 0 1-10 9H91a10 10 0 0 1-10-9Z" fill="url(#cupBody)"/>
+            <path d="M62 62h116l-3.2 40H65.2Z" fill="#d3bfa6" opacity=".55"/>
+            <path d="M70.6 150h98.8l-6.2 86H76.8Z" fill="url(#sleeve)"/>
+            <path d="M76.8 236h85.4l-1.2 15H78Z" fill="#000" opacity=".18"/>
+            <rect x="56" y="42" width="128" height="24" rx="9" fill="url(#lid)"/>
+            <rect x="62" y="36" width="116" height="12" rx="6" fill="#3a2317"/>
+            <path d="M92 150h56" stroke="#f6b45c" stroke-width="2" opacity=".35"/>
+            <text x="120" y="200" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="17" font-weight="800" letter-spacing="3.4" fill="#ffeed6" opacity=".95">BODRIN</text>
+            <path d="M83 268h74" stroke="#b9a48f" stroke-width="1.6" opacity=".45"/>
+          </svg>
+
+          <svg class="scene-steam" viewBox="0 0 80 140" role="presentation">
+            <path d="M26 132c0-22 14-24 14-44S24 66 26 40" stroke="#f6b45c" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
+            <path d="M48 128c0-18-10-22-10-38s12-20 10-42" stroke="#ffd9a8" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".3"/>
+          </svg>
+
+          <svg class="cup-label" viewBox="0 0 60 60" role="presentation" style="width:58px;position:absolute;inset-inline-end:6%;inset-block-start:58%">
+            <circle cx="30" cy="30" r="29" fill="#1a100a" stroke="#f6b45c" stroke-width="1.6"/>
+            <g style="color:#f6b45c" transform="translate(6 6) scale(1)"><use href="#bodrin-mark" width="48" height="48"/></g>
+          </svg>
+
+          <svg class="bean b1" viewBox="0 0 40 40"><use href="#bean"/></svg>
+          <svg class="bean b2" viewBox="0 0 40 40"><use href="#bean"/></svg>
+          <svg class="bean b3" viewBox="0 0 40 40"><use href="#bean"/></svg>
+          <svg class="bean b4" viewBox="0 0 40 40"><use href="#bean"/></svg>
+          <svg class="bean b5" viewBox="0 0 40 40"><use href="#bean"/></svg>
+          <svg class="bean b6" viewBox="0 0 40 40"><use href="#bean"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ------------------------------ drinks ------------------------------ -->
+  <section class="section" id="coffee" aria-labelledby="drinksTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="drinks.eyebrow">البار</span>
+        <h2 class="section-title" id="drinksTitle" data-i18n="drinks.title">مشروبات تُحضّر أمامك</h2>
+        <p class="section-lead" data-i18n="drinks.lead">كل مشروب بيتعمل من حبوب محمصة عندنا، والمقادير مكتوبة قدامك: الجرام، المية، والوقت.</p>
+      </div>
+      <div class="grid-cards" id="drinksGrid"></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------- beans ------------------------------ -->
+  <section class="section" id="beans" aria-labelledby="beansTitle" style="background:linear-gradient(180deg,transparent,rgba(224,138,44,.045),transparent)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="beans.eyebrow">المحمصة</span>
+        <h2 class="section-title" id="beansTitle" data-i18n="beans.title">حبوب للبيت</h2>
+        <p class="section-lead" data-i18n="beans.lead">عبوات 250 و500 جرام، وعلى كل عبوة تاريخ التحميص والأصل ومعالجة الحبة.</p>
+      </div>
+      <div class="grid-cards grid-beans" id="beansGrid"></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------- roast ------------------------------ -->
+  <section class="section" id="roast" aria-labelledby="roastTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="roast.eyebrow">من الحبة الخضراء</span>
+        <h2 class="section-title" id="roastTitle" data-i18n="roast.title">قصة التحميص</h2>
+        <p class="section-lead" data-i18n="roast.lead">كل دفعة 12 كيلو، وبنمشي على منحنى واحد: نبدأ بحرارة عالية، نهبطها قبل الكراك الأول، ونخرج الحبة في الوقت اللي يطلع فيه أحلى طعم.</p>
+      </div>
+
+      <div class="roast-grid">
+        <figure class="curve-card reveal" style="margin:0">
+          <svg viewBox="0 0 520 260" role="img" aria-labelledby="curveTitle" style="width:100%;height:auto">
+            <title id="curveTitle" data-i18n="roast.curveTitle">منحنى التحميص</title>
+            <g stroke="rgba(240,164,75,.14)" stroke-width="1">
+              <line x1="34" y1="30" x2="34" y2="214"/><line x1="34" y1="214" x2="496" y2="214"/>
+              <line x1="34" y1="168" x2="496" y2="168"/><line x1="34" y1="122" x2="496" y2="122"/><line x1="34" y1="76" x2="496" y2="76"/>
+              <line x1="150" y1="30" x2="150" y2="214"/><line x1="266" y1="30" x2="266" y2="214"/><line x1="382" y1="30" x2="382" y2="214"/>
+            </g>
+            <path class="curve-path" d="M34 74 C 74 74, 92 196, 140 186 S 210 150, 262 136 S 330 104, 382 96 S 440 92, 468 96"
+                  fill="none" stroke="#f6b45c" stroke-width="3.4" stroke-linecap="round" style="--len:900"/>
+            <path d="M34 74 C 74 74, 92 196, 140 186 S 210 150, 262 136 S 330 104, 382 96 S 440 92, 468 96 L468 214 L34 214 Z"
+                  fill="url(#curveFill)" opacity=".5"/>
+            <defs>
+              <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e08a2c" stop-opacity=".38"/><stop offset="1" stop-color="#e08a2c" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g fill="#ffd9a8">
+              <circle cx="262" cy="136" r="5"/><circle cx="382" cy="96" r="5"/>
+            </g>
+            <g font-family="Tajawal, sans-serif" font-size="11.5" fill="#937f6d">
+              <text x="40" y="230">0:00</text><text x="146" y="230">4:00</text><text x="262" y="230">8:00</text><text x="378" y="230">11:00</text>
+              <text x="380" y="86" fill="#f6b45c" font-weight="700">196°C</text>
+              <text x="262" y="126" fill="#f6b45c" font-weight="700">First crack</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span data-i18n="roast.curveCap">دفعة إثيوبيا يرقاتشيف · 12 كجم · خروج 11:00</span>
+            <span class="ltr">Charge 90°C → Drop 205°C</span>
+          </figcaption>
+        </figure>
+
+        <ol class="steps reveal" style="--d:90ms">
+          <li class="step">
+            <span class="step-n">01</span>
+            <div>
+              <h4 data-i18n="roast.s1t">اختيار الحبة</h4>
+              <p data-i18n="roast.s1d">بنشتري من مزارع نعرفها بالاسم، ونعمل كبّ حسّاس كل موسم قبل ما نتعاقد على أي شحنة.</p>
+              <time>Score 86+</time>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n">02</span>
+            <div>
+              <h4 data-i18n="roast.s2t">التجفيف والتحميص</h4>
+              <p data-i18n="roast.s2d">أول 4 دقايق لتجفيف الرطوبة، وبعدها نبدأ نرفع الحرارة بهدوء لحد ما السكر يتبلور ويطلع اللون.</p>
+              <time>0:00 – 4:00</time>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n">03</span>
+            <div>
+              <h4 data-i18n="roast.s3t">الكراك الأول</h4>
+              <p data-i18n="roast.s3d">الحبة بتفرقع وبتكبر، وده وقت الحموضة. بنسمع الكراك ونقرر نموت التحميص ولا نكمل.</p>
+              <time>8:00 · 196°C</time>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n">04</span>
+            <div>
+              <h4 data-i18n="roast.s4t">التبريد والتغليف</h4>
+              <p data-i18n="roast.s4d">تبريد بالهوا في دقيقتين، وبعدها تغليف بصمام في نفس اليوم. مفيش عبوة بتخرج بعد أسبوع من التحميص.</p>
+              <time data-i18n="roast.s4time">تغليف في نفس اليوم</time>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------- quiz ------------------------------ -->
+  <section class="section" id="quiz" aria-labelledby="quizTitle" style="background:radial-gradient(60% 50% at 80% 0%,rgba(224,138,44,.09),transparent 70%)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="quiz.eyebrow">4 أسئلة</span>
+        <h2 class="section-title" id="quizTitle" data-i18n="quiz.title">أي قهوة تناسبك؟</h2>
+        <p class="section-lead" data-i18n="quiz.lead">جاوب على أربع أسئلة، ونقولك الحبة والطريقة والمقادير بالجرام. كل حاجة بتتحسب هنا في الصفحة.</p>
+      </div>
+      <div class="quiz-card reveal" id="quizCard">
+        <div class="quiz-progress"><i id="quizBar"></i></div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------- brew ------------------------------ -->
+  <section class="section" id="brew" aria-labelledby="brewTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="brew.eyebrow">آلة حاسبة</span>
+        <h2 class="section-title" id="brewTitle" data-i18n="brew.title">دليل التحضير</h2>
+        <p class="section-lead" data-i18n="brew.lead">اختار الطريقة وحرّك الجرام، ونحسب لك المية والحرارة والوقت على طول.</p>
+      </div>
+
+      <div class="brew-card reveal">
+        <div class="tabs" role="tablist" aria-label="طرق التحضير" id="brewTabs"></div>
+        <div class="slider-row">
+          <label for="doseRange"><span data-i18n="brew.dose">كمية البن</span><output id="doseOut" for="doseRange">15 g</output></label>
+          <input type="range" id="doseRange" min="8" max="60" step="1" value="15" aria-describedby="brewOut">
+        </div>
+        <dl class="brew-out" id="brewOut"></dl>
+        <div>
+          <p class="order-note" id="brewGrind"></p>
+          <ol class="recipe-steps" id="brewSteps" style="margin-block-start:10px"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------- cta ------------------------------- -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <div>
+          <h2 data-i18n="cta.title">الطلب بيوصلك في نفس اليوم داخل القاهرة</h2>
+          <p data-i18n="cta.lead">توصيل مجاني فوق 300 جنيه. لو عايز تستلم من المحمصة، اختار «استلام» في صفحة الطلب.</p>
+        </div>
+        <a class="btn btn-primary" href="#coffee" data-i18n="cta.btn">ابدأ طلبك</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="BODRIN">
+          <svg class="brand-mark" aria-hidden="true" style="color:#f6b45c"><use href="#bodrin-mark"/></svg>
+          <span class="brand-word">BODR<span style="color:#f6b45c">I</span>N</span>
+        </a>
+        <p data-i18n="footer.about">محمصة قهوة مختصة وقهوة بار. بنحمّص على دفعات صغيرة كل أسبوع، وبنكتب على كل عبوة تاريخ التحميص.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.explore">الموقع</h4>
+        <a href="#coffee" data-i18n="nav.drinks">المشروبات</a>
+        <a href="#beans" data-i18n="nav.beans">الحبوب</a>
+        <a href="#roast" data-i18n="nav.roast">التحميص</a>
+        <a href="#brew" data-i18n="nav.brew">دليل التحضير</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.hours">المواعيد</h4>
+        <ul>
+          <li data-i18n="footer.h1">السبت – الخميس · 8ص – 11م</li>
+          <li data-i18n="footer.h2">الجمعة · 1م – 12م</li>
+          <li data-i18n="footer.h3">تحميص جديد كل يوم أحد</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">المحمصة</h4>
+        <ul>
+          <li data-i18n="footer.addr">شارع 9، المعادي، القاهرة</li>
+          <li data-i18n="footer.order">الطلبات أونلاين على مدار اليوم</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm" href="#coffee" style="margin-block-start:10px" data-i18n="footer.cta">اطلب حبوب</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 بودرين. كل الحقوق محفوظة.</span>
+      <span data-i18n="footer.vat">الأسعار بالجنيه المصري وتشمل الضريبة.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ------------------------------- cart ------------------------------- -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="cartTitle" data-i18n="cart.title">سلة الطلب</h2>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="totals" id="cartTotals"></div>
+    <button class="btn btn-primary btn-block" type="button" id="goCheckout" data-i18n="cart.checkout">إتمام الطلب</button>
+  </div>
+</aside>
+
+<!-- ----------------------------- checkout ----------------------------- -->
+<div class="sheet" id="checkoutSheet" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2 id="checkoutTitle" data-i18n="checkout.title">بيانات الطلب</h2>
+      <button class="icon-btn" type="button" id="checkoutClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

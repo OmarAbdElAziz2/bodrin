@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="BODRIN">
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 9.5V38.5"/>
+    <path d="M14.5 9.5h10.2c5.4 0 9.3 3.3 9.3 8.1 0 4.7-3.9 8-9.3 8H14.5"/>
+    <path d="M14.5 25.6h11.6c6 0 10.4 3.6 10.4 8.7 0 5-4.4 8.6-10.4 8.6H14.5"/>
+    <path d="M33.4 25.6l4.4 4.6" stroke-width="4.6"/>
+  </g>
+</svg>
