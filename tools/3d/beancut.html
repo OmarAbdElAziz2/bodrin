@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>BODRIN — bean loop (offline render source)</title>
+<style>html,body{margin:0;background:#0b0705}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+const W = 720, H = 720;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d0806);
+scene.fog = new THREE.Fog(0x0d0806, 9, 17);
+
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+camera.position.set(0, 2.45, 8.6);
+camera.lookAt(0, 0.35, 0);
+
+/* ---- studio environment, warm tungsten from the left ---- */
+function studio() {
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(14, 10, 14), new THREE.MeshBasicMaterial({ color: 0x0a0705, side: THREE.BackSide })));
+  const panel = (w, h, color, i, x, y, z, rx, ry) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(i), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); env.add(m);
+  };
+  panel(8, 5, 0xffe2bd, 2.1, -3.4, 3.6, 1.6, -Math.PI / 2.3, 0.35);
+  panel(4, 5, 0xffb877, 0.9, 4.4, 0.8, 1.4, 0, -Math.PI / 2.1);
+  panel(4, 4, 0x9fb2ff, 0.35, 2.6, 1.6, -4.2, 0, Math.PI);
+  panel(14, 14, 0x1c0f08, 0.5, 0, -3.4, 0, Math.PI / 2, 0);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const t = pmrem.fromScene(env, 0.03);
+  pmrem.dispose();
+  env.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  return t.texture;
+}
+scene.environment = studio();
+scene.environmentIntensity = 0.55;
+
+const key = new THREE.DirectionalLight(0xffcf9a, 3.1);
+key.position.set(-3.6, 5.2, 2.6);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.radius = 6;
+key.shadow.bias = -0.0012;
+const sc = key.shadow.camera;
+sc.left = -4.5; sc.right = 4.5; sc.top = 4.5; sc.bottom = -4.5; sc.near = 0.5; sc.far = 16;
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0xffe0b8, 0.55);
+rim.position.set(4.5, 2.2, -3.5);
+scene.add(rim);
+
+/* ---- ground ---- */
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(26, 26),
+  new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.92, metalness: 0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---- the bean ---- */
+const geo = new THREE.SphereGeometry(0.5, 20, 14);
+{
+  const p = geo.attributes.position;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const d = v.z;
+    const groove = Math.exp(-(d * d) / 0.0026) * 0.34;
+    const shoulder = Math.exp(-(d * d) / 0.06) * 0.08;
+    const noise = Math.sin(v.x * 23.7) * Math.sin(v.y * 19.3) * Math.sin(v.z * 21.1) * 0.014;
+    const k = 1 - groove - shoulder + noise;
+    p.setXYZ(i, v.x * k, v.y * k * 0.985, v.z * (1 - groove * 2.1));
+  }
+  p.needsUpdate = true;
+}
+geo.scale(1.08, 0.58, 0.76);
+geo.computeVertexNormals();
+
+const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.03, envMapIntensity: 1.0 });
+
+const COUNT = 620;
+const mesh = new THREE.InstancedMesh(geo, material, COUNT);
+mesh.castShadow = true;
+mesh.receiveShadow = true;
+mesh.frustumCulled = false;
+
+const m4 = new THREE.Matrix4(), pos = new THREE.Vector3(), quat = new THREE.Quaternion(), euler = new THREE.Euler(), scl = new THREE.Vector3(), tone = new THREE.Color();
+for (let i = 0; i < COUNT; i++) {
+  const a = Math.random() * Math.PI * 2;
+  const r = Math.pow(Math.random(), 0.5) * 3.05;
+  const mound = Math.max(0, 1.05 - r * 0.3) * (0.3 + Math.random() * 0.7);
+  pos.set(Math.cos(a) * r * 1.25, mound + 0.16, Math.sin(a) * r * 0.85);
+  euler.set((Math.random() - 0.5) * 1.2, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 1.2);
+  quat.setFromEuler(euler);
+  const s = 0.86 + Math.random() * 0.34;
+  scl.set(s, s, s);
+  m4.compose(pos, quat, scl);
+  mesh.setMatrixAt(i, m4);
+  const dark = Math.random() < 0.3;
+  const light = !dark && Math.random() < 0.12;
+  const k = dark ? 0.45 + Math.random() * 0.2 : light ? 1.4 + Math.random() * 0.25 : 0.8 + Math.random() * 0.35;
+  tone.setRGB(k * 0.40, k * 0.27, k * 0.19);
+  mesh.setColorAt(i, tone);
+}
+mesh.instanceMatrix.needsUpdate = true;
+if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+scene.add(mesh);
+
+/* a few beans thrown in front, out of focus by distance */
+const front = new THREE.InstancedMesh(geo, material, 26);
+front.castShadow = true;
+for (let i = 0; i < 26; i++) {
+  const a = Math.random() * Math.PI * 2;
+  const r = 2.2 + Math.random() * 0.9;
+  pos.set(Math.cos(a) * r, 0.1 + Math.random() * 0.1, 1.5 + Math.random() * 0.8);
+  euler.set(Math.random() * 2, Math.random() * 6, Math.random() * 2);
+  quat.setFromEuler(euler);
+  const s = 1.1 + Math.random() * 0.4;
+  scl.set(s, s, s);
+  m4.compose(pos, quat, scl);
+  front.setMatrixAt(i, m4);
+  const k = 0.5 + Math.random() * 0.7;
+  tone.setRGB(k * 0.40, k * 0.27, k * 0.19);
+  front.setColorAt(i, tone);
+}
+front.instanceMatrix.needsUpdate = true;
+if (front.instanceColor) front.instanceColor.needsUpdate = true;
+front.frustumCulled = false;
+scene.add(front);
+
+/* ---- camera move: a sine sway that returns exactly to its start ---- */
+const PERIOD = 5;          // seconds, one full loop
+const SWAY = 0.40;         // radians, about 23 degrees each way
+function pose(t) {
+  const u = (t % PERIOD) / PERIOD;         // 0..1
+  const a = Math.sin(u * Math.PI * 2) * SWAY;
+  const lift = Math.cos(u * Math.PI * 2) * 0.12;
+  const r = 8.6;
+  camera.position.set(Math.sin(a) * r, 2.45 + lift, Math.cos(a) * r);
+  camera.lookAt(0, 0.35, 0);
+  camera.updateMatrixWorld();
+}
+
+window.renderAt = (t) => {
+  pose(t);
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/png');
+};
+window.READY = true;
+window.PERIOD = PERIOD;
+</script>
+</body>
+</html>
