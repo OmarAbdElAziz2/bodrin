@@ -835,3 +835,23 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 .hero-canvas.is-live { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-canvas { display: none; } }
+
+/* ---- full-bleed bean band: the photograph is the whole frame ---- */
+.bean-band {
+  margin: 0; position: relative; overflow: hidden;
+  background: #0d0806;
+}
+.bean-band picture { display: block; }
+.bean-band img {
+  display: block; width: 100%; height: clamp(220px, 34vw, 420px);
+  object-fit: cover; object-position: center 55%;
+}
+.bean-band figcaption {
+  max-width: 1180px; margin-inline: auto;
+  padding: 12px clamp(16px, 4vw, 40px) 0;
+  font-size: 13.5px; color: var(--muted-2);
+}
+@media (max-width: 640px) {
+  .bean-band img { height: 62vw; object-position: center 52%; }
+  .bean-band figcaption { font-size: 14px; }
+}

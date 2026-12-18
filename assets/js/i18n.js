@@ -3,6 +3,8 @@ window.BODRIN_I18N = {
   ar: {
     'hero.depth': 'دفعة الأسبوع',
     'roast.photoCap': '12 كجم خارجين من المحمصة على 205°C، قبل التبريد بدقيقتين.',
+    'beans.bandCap': 'دفعة البرازيل سيرادو بعد التبريد، على منضدة المحمصة.',
+    'alt.beans': 'حبوب قهوة محمصة على منضدة خشب، التحميص باين على كل حبة',
     'alt.hero': 'إسبريسو بيتقاطر من ماكينة البار في كوبين زجاجيين على منضدة خشب داكنة',
     'alt.roast': 'حبوب قهوة سخنة بتتصب من المحمصة والبخار طالع منها',
     'alt.quiz': 'باريستا بيصب اللبن على الإسبريسو ويعمل رسمة قلب',
@@ -90,6 +92,8 @@ window.BODRIN_I18N = {
     'meta.desc': 'بودرين محمصة قهوة مختصة في القاهرة: حبوب محمصة على دفعات صغيرة، مشروبات تُحضّر أمامك، ودليل تحضير يحسب لك المية والوقت.'
   },
   en: {
+    'beans.bandCap': 'The Brazil Cerrado batch after cooling, on the roastery bench.',
+    'alt.beans': 'Roasted coffee beans on a wooden bench, the roast visible on every bean',
     'hero.depth': "This week's batch",
     'roast.photoCap': '12kg out of the drum at 205°C, two minutes before cooling.',
     'alt.hero': 'Espresso running from the bar machine into two glass cups on a dark wooden counter',
