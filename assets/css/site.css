@@ -822,3 +822,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .bean-card .card-title h3 { font-size: 16.5px; }
 }
 .toast { z-index: 99; }
+@media (max-width: 640px) {
+  .bean-card .size-opt { min-height: 44px; }
+  .bean-card .add-btn { width: 44px; height: 44px; }
+}
