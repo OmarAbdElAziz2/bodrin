@@ -373,3 +373,74 @@ h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.12; }
 .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
 .split-photo { min-height: clamp(300px, 34vw, 460px); }
 .quiz-card, .brew-card { display: flex; flex-direction: column; justify-content: flex-start; }
+
+/* --- fixes after the first render review --------------------------------- */
+/* 1. Arabic display type needs real word spacing; the gradient clip on the
+      highlighted word is replaced by flat amber so the two words never touch. */
+.hero h1 {
+  letter-spacing: normal;
+  word-spacing: 0.16em;
+  line-height: 1.16;
+}
+.hero h1 .hl-grad {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--amber-2);
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+}
+
+/* 2. The ink panel is a real panel, not a wash: solid, fit to the text. */
+.hero-copy {
+  background: var(--ink);
+  border-top: 1px solid var(--rule-2);
+  padding: clamp(22px, 2.6vw, 38px) clamp(20px, 2.6vw, 40px) clamp(24px, 3vw, 40px);
+  width: fit-content;
+  max-width: min(700px, 100%);
+  margin-inline-start: 0;
+  margin-block-end: clamp(18px, 3vh, 40px);
+}
+.hero-visual::after {
+  background: linear-gradient(to left, rgba(14, 9, 6, 0.72) 0%, rgba(14, 9, 6, 0.42) 34%, rgba(14, 9, 6, 0.05) 68%, transparent 82%);
+}
+
+/* 3. Price and currency on one baseline, never wrapped or stacked. */
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+.price small {
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  margin: 0;
+  color: var(--muted-2);
+}
+#beans .price small { color: #8a7562; }
+
+/* 4. Size toggles: room to breathe, and the foot no longer floats. */
+.sizes { gap: 8px; margin-block-start: 4px; }
+.size-opt { padding: 7px 13px; font-size: 12.5px; min-height: 32px; }
+.card-foot { margin-block-start: 6px; padding-block-start: 12px; }
+
+@media (max-width: 760px) {
+  .hero-copy { width: auto; max-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); border-top: 0; }
+}
+/* the hero grid is display:contents, so the panel aligns to the viewport gutter */
+.hero-copy { justify-self: start; margin-inline-start: clamp(16px, 3.2vw, 40px); }
+
+/* price on the card is the number alone; the currency is stated once per section */
+.grid-cards .price small { display: none; }
+.price-note {
+  font-size: 11.5px;
+  letter-spacing: 0;
+  color: var(--muted-2);
+  margin-block-start: 2px;
+}
+#beans .price-note { color: #8a7562; }
