@@ -38,6 +38,9 @@
     }
     return s;
   }
+  function hasString(key) {
+    return Boolean((DICT[state.lang] || {})[key] || (DICT.ar || {})[key]);
+  }
   function tx(obj) {
     if (!obj) return '';
     if (typeof obj === 'string') return obj;
@@ -681,7 +684,13 @@
         return;
       }
       state.apiOk = true;
-      var msg = (r.data && (r.data.message || r.data.error)) || t('err.generic');
+      /* A 400 or 422 is the server telling us what is wrong with this order, not
+         a delivery problem: say what it is, in the page's own language, and only
+         fall back to the server's own wording when we have no string for the code. */
+      var code = r.data && r.data.error;
+      var known = code ? ('err.' + code) : '';
+      var msg = (known && hasString(known)) ? t(known)
+        : ((r.data && (r.data.message || r.data.error)) || t('err.generic'));
       if (box) {
         box.innerHTML = '<div class="order-error"><span>' + esc(msg) + '</span>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-retry>' + t('err.retry') + '</button></div>';

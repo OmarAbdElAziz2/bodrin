@@ -194,7 +194,10 @@ button { cursor: pointer; border: 0; background: none; }
 /* ---------------------------------- hero ---------------------------------- */
 .hero { position: relative; padding-block: clamp(28px, 5vw, 60px) clamp(40px, 6vw, 80px); overflow: clip; }
 .hero::before {
-  content: ''; position: absolute; inset: -20% -10% auto; height: 90%;
+  /* Bleeds top and bottom only. A negative inline inset made the glow 20% wider
+     than the viewport (429px inside 390), which clipped but still counted as
+     overflow for anything measuring the element. */
+  content: ''; position: absolute; inset: -20% 0 auto; height: 90%;
   background:
     radial-gradient(52% 60% at 72% 20%, rgba(224, 138, 44, 0.22), transparent 70%),
     radial-gradient(40% 50% at 18% 8%, rgba(120, 58, 18, 0.34), transparent 72%);
